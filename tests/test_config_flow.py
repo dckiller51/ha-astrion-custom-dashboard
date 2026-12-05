@@ -1,7 +1,7 @@
 """Tests for the Astrion Custom Dashboard config flow.
 
 Uses Home Assistant's own test harness (`hass`, `enable_custom_integrations`
-fixtures from pytest-homeassistant-custom-component), so — unlike
+fixtures from Home Assistant's pytest-homeassistant), so — unlike
 test_api.py — these only run in the same Python/HA version the project
 targets (see pyproject.toml's requires-python and homeassistant pin).
 """
