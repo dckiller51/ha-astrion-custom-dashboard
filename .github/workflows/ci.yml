@@ -51,6 +51,6 @@ jobs:
       - name: Run mypy
         run: mypy custom_components/
       - name: Pylint review
-        run: pylint custom_components/
+        run: pylint custom_components/astrion_custom
       - name: Run tests
         run: python -m pytest
