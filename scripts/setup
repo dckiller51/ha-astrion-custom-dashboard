@@ -2,12 +2,16 @@
 # Installs project + dev dependencies. Run once after cloning, and again to move
 # the container to the latest Home Assistant (e.g. when pyproject.toml's
 # homeassistant minimum goes up): --upgrade-strategy eager upgrades
-# homeassistant and pytest-homeassistant-custom-component together.
+# homeassistant and pytest-homeassistant (versioned with it) together.
 set -e
 
 cd "$(dirname "$0")/.."
 
 python3 -m pip install --upgrade pip setuptools wheel
+# The tests moved from pytest-homeassistant-custom-component to Home Assistant's
+# own pytest-homeassistant: the old plugin, left installed, would load the same
+# fixtures a second time.
+python3 -m pip uninstall -y pytest-homeassistant-custom-component >/dev/null 2>&1 || true
 # editable_mode=compat: a plain .pth path entry. The default "strict" editable
 # install adds an import-hook entry to custom_components.__path__, which Home
 # Assistant's loader then tries to list as a directory (FileNotFoundError:
