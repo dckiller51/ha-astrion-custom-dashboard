@@ -19,4 +19,10 @@ python3 -m pip uninstall -y pytest-homeassistant-custom-component >/dev/null 2>&
 # integration fails.
 python3 -m pip install --upgrade --upgrade-strategy eager -e ".[dev]" \
     --config-settings editable_mode=compat
+# Then again with Home Assistant's own pins (its package_constraints.txt): the
+# libraries its components use, such as habluetooth, aren't pinned by pip, and a newer
+# one can break the test plugin (habluetooth 10 lacks util.recover_adapter).
+HA_CONSTRAINTS="$(python3 -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")"
+python3 -m pip install -e ".[dev]" -c "$HA_CONSTRAINTS" \
+    --config-settings editable_mode=compat
 pre-commit install
