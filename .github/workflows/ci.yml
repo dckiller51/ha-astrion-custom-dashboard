@@ -44,6 +44,10 @@ jobs:
         run: |
           pip install --upgrade pip setuptools wheel
           pip install .[dev]
+          # Then again with Home Assistant's own pins (its package_constraints.txt): the
+          # libraries its components use, such as habluetooth, aren't pinned by pip, and a newer
+          # one can break the test plugin (habluetooth 10 lacks util.recover_adapter).
+          pip install .[dev] -c "$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")"
       - name: Run Ruff check
         run: ruff check --fix custom_components/ tests/
       - name: Run Ruff format check
